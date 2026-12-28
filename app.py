@@ -176,9 +176,11 @@ else:
             st.image(uploaded_file, caption="Uploaded Vet Record", use_container_width=True)
 
             if st.button("Extract & Save Record"):
-                with st.spinner("Scanning document with AI Vision OCR..."):
-                    raw_text = extract_text_from_image(uploaded_file)
-                    extracted = parse_vet_record(raw_text)
+                st.write("⏳ Step 1: Sending image to Gemini OCR...")
+                raw_text = extract_text_from_image(uploaded_file)
+                st.write("✅ Step 2: OCR finished! Parsing text...")
+                extracted = parse_vet_record(raw_text)
+                st.write("💾 Step 3: Saving to MongoDB Atlas...")
 
                 visit_date = extracted.get("visit_date", str(date.today()))
                 record_type = extracted.get("record_type", "Prescription")
