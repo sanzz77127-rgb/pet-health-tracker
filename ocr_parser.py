@@ -40,6 +40,7 @@ def extract_text_from_image(uploaded_file):
 def parse_vet_record(text):
     """Extracts dates, record type, and medicine/vaccine from transcribed text."""
     date_pattern = r'(\d{2}[/-]\d{2}[/-]\d{4}|\d{4}[/-]\d{2}[/-]\d{2})'
+    text = text or ""
     dates = re.findall(date_pattern, text)
     visit_date = dates[0] if len(dates) >= 1 else ""
     next_due = dates[1] if len(dates) >= 2 else ""
