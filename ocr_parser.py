@@ -17,7 +17,7 @@ def extract_text_from_image(uploaded_file):
     img.thumbnail((1600, 1600))
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=[
             "Transcribe all handwritten and printed text from this veterinary prescription or vaccination card accurately. Return only the transcribed text.",
             img,
