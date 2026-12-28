@@ -6,7 +6,7 @@ import streamlit as st
 from datetime import date
 
 from db import init_db, add_pet, get_pets, add_record, get_records, delete_pet
-from ocr_parser import parse_vet_record
+from ocr_parser import extract_text_from_image, parse_vet_record
 
 # Page setup with purple heart icon
 st.set_page_config(
@@ -177,7 +177,8 @@ else:
 
             if st.button("Extract & Save Record"):
                 with st.spinner("Scanning document with AI Vision OCR..."):
-                    extracted = parse_vet_record(uploaded_file)
+                    raw_text = extract_text_from_image(uploaded_file)
+                    extracted = parse_vet_record(raw_text)
 
                 visit_date = extracted.get("visit_date", str(date.today()))
                 record_type = extracted.get("record_type", "Prescription")
